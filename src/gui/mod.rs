@@ -1,5 +1,5 @@
 use bracket_lib::{prelude::{ letter_to_option, to_cp437, BTerm, FontCharType, VirtualKeyCode}, terminal::{DistanceAlg, Point, BLACK, BLUE, CYAN, GREY, MAGENTA, RED, RGB, WHITE, YELLOW}};
-use specs::prelude::*;
+use specs::{prelude::*};
 
 use crate::{components::{CombatStats, InBackpack, Name, Player, Position, Viewshed}, gamelog::GameLog, map::Map, state::{RunState, State}};
 
@@ -89,10 +89,10 @@ pub enum ItemMenuResult { Cancel, NoResponse, Selected }
 #[derive(PartialEq, Copy, Clone)]
 pub enum YesNoMenuResult { Cancel, Yes, No, NoResponse }
 
-pub fn show_leave(gs: &mut State, ctx: &mut BTerm) -> YesNoMenuResult {
+pub fn show_leave(ctx: &mut BTerm) -> YesNoMenuResult {
     let count = 20;
 
-    let mut y = (25 - (count / 2)) as i32;
+    let y = (25 - (count / 2)) as i32;
     ctx.draw_box(15, y-2, 36, (count+3) as i32, RGB::named(WHITE), RGB::named(BLACK));
     ctx.print_color(18, y-2, RGB::named(WHITE), RGB::named(BLACK), "Leaving Dungeon");
     ctx.print_color(18, y+count as i32+1, RGB::named(WHITE), RGB::named(BLACK), "ESCAPE to cancel");
@@ -275,7 +275,7 @@ pub enum MainMenuSelection { NewGame, LoadGame, Quit }
 pub enum MainMenuResult { NoSelection{ selected : MainMenuSelection }, Selected{ selected: MainMenuSelection } }
 
 pub fn main_menu(gs : &mut State, ctx : &mut BTerm) -> MainMenuResult {
-    let save_exists = super::saveload_system::does_save_exist();
+    let save_exists = crate::systems::saveload_system::does_save_exist();
     let runstate = gs.ecs.fetch::<RunState>();
 
     ctx.print_color_centered(15, RGB::named(YELLOW), RGB::named(BLACK), "Rust Roguelike Tutorial");

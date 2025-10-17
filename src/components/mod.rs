@@ -5,9 +5,10 @@ use specs_derive::*;
 use bracket_lib::prelude::{FontCharType, Point, RGB};
 use serde::{Serialize, Deserialize};
 use specs::saveload::{Marker, ConvertSaveload};
+
+#[allow(deprecated)]
 use specs::error::NoError;
 
-use crate::map::Map;
 
 #[derive(Component, ConvertSaveload, Clone)]
 pub struct Position {

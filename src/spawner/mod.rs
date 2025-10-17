@@ -140,7 +140,7 @@ fn orc(ecs: &mut World, x: i32, y: i32) { monster(ecs, x, y, to_cp437('o'), "Orc
 fn goblin(ecs: &mut World, x: i32, y: i32) { monster(ecs, x, y, to_cp437('g'), "Goblin"); }
 
 fn monster<S : ToString>(ecs: &mut World, x: i32, y: i32, glyph : FontCharType, name : S) {
-    let mut e = ecs.create_entity()
+    let _e = ecs.create_entity()
         .with(Position{ x, y })
         .with(Renderable{
             glyph,

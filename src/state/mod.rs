@@ -222,7 +222,6 @@ impl State {
         let entities = self.ecs.entities();
         let player = self.ecs.read_storage::<Player>();
         let backpack = self.ecs.read_storage::<InBackpack>();
-        let player_entity = self.ecs.fetch::<Entity>();
 
         let mut to_delete : Vec<Entity> = Vec::new();
         for entity in entities.join() {
@@ -384,7 +383,7 @@ impl GameState for State {
                 newrunstate = RunState::AwaitingInput;
             }
             RunState::AskToLeave => {
-                let result = show_leave(self, ctx);
+                let result = show_leave(ctx);
                 match result {
                     YesNoMenuResult::Cancel => newrunstate = RunState::AwaitingInput,
                     YesNoMenuResult::Yes => { 

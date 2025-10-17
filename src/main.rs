@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::fs;
 
 use bracket_lib::prelude::{embedded_resource, link_resource, main_loop, BError, Point};
 
@@ -18,7 +17,6 @@ mod state;
 mod spawner;
 mod resources;
 
-use systems::*;
 use crate::components::serialization::{SerializationHelper, SerializeMe};
 use crate::map::Map;
 use crate::state::{State, RunState};
@@ -97,10 +95,6 @@ pub fn main() -> BError {
         .with_dimensions(160, 100)
         .with_title("Roguelike Tutorial")
         .build().unwrap();
-
-    
-    // TODO: user prefs
-    //context.with_post_scanlines(true);
 
     let mut gs = State {
         ecs: World::new(),
