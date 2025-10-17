@@ -1,14 +1,13 @@
+use bracket_lib::color::RGBA;
 use bracket_lib::prelude::{BTerm, GameState, Point};
-use serde::{Deserialize, Serialize};
-use specs::rayon::result;
 use specs::{Entity, RunNow};
 use specs::prelude::{Join, World, WorldExt};
 
-use crate::components::{BlocksTile, CombatStats, InBackpack, Item, Monster, Name, Player, Ranged, SavedCombat, SavedEntity, SavedLevel, SavedPosition, SavedRenderable, Viewshed, WantsToDropItem, WantsToUseItem};
+use crate::components::serialization::{SavedCombat, SavedEntity, SavedLevel, SavedPosition, SavedRenderable};
+use crate::components::{BlocksTile, CombatStats, InBackpack, Item, Monster, Name, Player, Ranged, Viewshed, WantsToDropItem, WantsToUseItem};
 use crate::{gamelog, spawner};
 use crate::gui::{draw_ui, drop_item_menu, main_menu, ranged_target, show_inventory, show_leave, ItemMenuResult, MainMenuResult, YesNoMenuResult};
 use crate::player::player_input;
-use crate::resources::TurnCounter;
 use crate::systems::damage_system::delete_the_dead;
 use crate::systems::saveload_system::{self, save_game};
 use crate::{
@@ -24,7 +23,6 @@ use crate::{
     melee_combat_system::MeleeCombatSystem, 
     monster_ai_system::MonsterAI, 
     visibility_system::VisibilitySystem,
-    bleeding_system::BleedingSystem
   }
 };
 
@@ -62,9 +60,6 @@ impl State {
         let mut melee = MeleeCombatSystem{};
         melee.run_now(&self.ecs);
 
-        let mut bleeding = BleedingSystem{};
-        bleeding.run_now(&self.ecs);       
-        
         let mut damage = DamageSystem{};
         damage.run_now(&self.ecs);
         let mut pickup = ItemCollectionSystem{};
@@ -361,6 +356,7 @@ impl GameState for State {
                     for (pos, render) in data.iter() {
                         let idx = map.xy_idx(pos.x, pos.y);
                         if map.visible_tiles[idx] { ctx.set(pos.x, pos.y, render.fg, render.bg, render.glyph) }
+                        else if map.revealed_tiles[idx] {ctx.set(pos.x, pos.y, RGBA::named((112, 112, 112)), render.bg, render.glyph) }
                     }
 
                     draw_ui(&self.ecs, ctx);
@@ -380,10 +376,6 @@ impl GameState for State {
             RunState::PlayerTurn => {
                 self.run_systems();
                 self.ecs.maintain();
-
-                let mut tc = self.ecs.write_resource::<TurnCounter>();
-                tc.0 = tc.0.wrapping_add(1);
-                
                 newrunstate = RunState::MonsterTurn;
             }
             RunState::MonsterTurn => {

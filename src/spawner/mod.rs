@@ -8,7 +8,8 @@ use specs::saveload::{MarkedBuilder, SimpleMarker};
 
 use once_cell::sync::Lazy;
 
-use crate::components::{AreaOfEffect, BlocksTile, CausesBleeding, CombatStats, Confusion, Consumable, InflictsDamage, Item, Monster, Name, Player, Position, ProvidesHealing, Ranged, Renderable, SerializeMe, Viewshed};
+use crate::components::serialization::SerializeMe;
+use crate::components::{AreaOfEffect, BlocksTile, CombatStats, Confusion, Consumable, InflictsDamage, Item, Monster, Name, Player, Position, ProvidesHealing, Ranged, Renderable, Viewshed};
 use crate::map::MAPWIDTH;
 use crate::rect::Rect;
 
@@ -152,7 +153,6 @@ fn monster<S : ToString>(ecs: &mut World, x: i32, y: i32, glyph : FontCharType, 
         .with(Name{ name : name.to_string() })
         .with(BlocksTile{})
         .with(CombatStats{ max_hp: 16, hp: 16, defense: 1, power: 4 })
-        .with(CausesBleeding { chance_percent: 70, dpt_max: 1, dpt_min: 1, dur_min: 1, dur_max: 5})
         .marked::<SimpleMarker<SerializeMe>>()
         .build();
 }
