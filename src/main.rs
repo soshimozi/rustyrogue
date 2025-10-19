@@ -25,7 +25,7 @@ use crate::components::*;
 use bracket_lib::prelude::BTermBuilder;
 use bracket_lib::prelude::*;
 
-embedded_resource!(TEST, "../resources/test.txt");
+embedded_resource!(TEST, "../resources/data.json");
     
 fn register_entities(ecs: &mut World) {
     ecs.register::<Position>();
@@ -76,7 +76,7 @@ pub fn main() -> BError {
 
     console_error_panic_hook::set_once();
     
-    let file_path = "resources/test.txt";
+    let file_path = "resources/data.json";
     link_resource!(TEST, file_path);
 
     let resource = EMBED.lock().get_resource(file_path.to_string());

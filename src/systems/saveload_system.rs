@@ -1,16 +1,17 @@
 use bracket_lib::prelude::Point;
 use specs::prelude::*;
-use specs::saveload::{SimpleMarker, SimpleMarkerAllocator, SerializeComponents, DeserializeComponents, MarkedBuilder};
+use specs::saveload::{SimpleMarker, SimpleMarkerAllocator, DeserializeComponents,};
 use std::convert::Infallible;
 
-use std::fs::File;
-use std::path::Path;
-use std::fs;
 
 use crate::components::serialization::{SerializationHelper, SerializeMe};
 use crate::components::*;
 use crate::map::{Map, MAPCOUNT};
 
+use std::path::Path;
+use std::fs;
+
+#[cfg(not(target_arch = "wasm32"))]
 macro_rules! serialize_individually {
     ($ecs:expr, $ser:expr, $data:expr, $( $type:ty),*) => {
         $(
@@ -31,6 +32,9 @@ pub fn save_game(_ecs : &mut World) {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub fn save_game(ecs : &mut World) {
+    use specs::saveload::{SerializeComponents, MarkedBuilder};
+    use std::fs::File;
+    
     // Create helper
     let mapcopy = ecs.get_mut::<Map>().unwrap().clone();
     let savehelper = ecs

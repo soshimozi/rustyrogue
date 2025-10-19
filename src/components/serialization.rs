@@ -4,8 +4,11 @@ use serde::{Deserialize, Serialize};
 use specs::prelude::*;
 use specs_derive::*;
 
+use crate::map::Map;
 
-use super::super::map::Map;
+
+// Serialization helper code. We need to implement ConvertSaveload for each type that contains an
+// Entity.
 
 pub struct SerializeMe;
 
